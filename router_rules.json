@@ -1,0 +1,32 @@
+{
+  "simple_keywords": [
+    "typo",
+    "rename",
+    "documentation",
+    "format",
+    "comment",
+    "small fix",
+    "simple bug"
+  ],
+  "medium_keywords": [
+    "debug",
+    "test failure",
+    "integration",
+    "multiple files",
+    "service issue",
+    "error"
+  ],
+  "large_keywords": [
+    "refactor",
+    "migration",
+    "rewrite",
+    "repository wide",
+    "large change"
+  ],
+  "expert_keywords": [
+    "system design",
+    "system design",
+    "new architecture",
+    "technology decision"
+  ]
+}

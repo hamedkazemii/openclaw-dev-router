@@ -1,0 +1,131 @@
+{
+  "version": "2.0",
+  "description": "Provider-aware LLM orchestration layer for OpenClaw development router",
+  "providers": {
+    "google": {
+      "name": "Google",
+      "base_url": "https://generativelanguage.googleapis.com",
+      "models": {
+        "gemini-3.1-flash-lite": {
+          "model_id": "google/gemini-3.1-flash-lite",
+          "name": "Gemini 3.1 Flash Lite",
+          "capabilities": ["documentation", "coding", "debugging"],
+          "cost_level": "low",
+          "priority": 1,
+          "tier": "free"
+        },
+        "gemini-2.5-flash-lite": {
+          "model_id": "google/gemini-2.5-flash-lite",
+          "name": "Gemini 2.5 Flash Lite",
+          "capabilities": ["coding", "debugging", "documentation"],
+          "cost_level": "medium",
+          "priority": 2,
+          "tier": "free"
+        },
+        "gemini-3.1-pro-preview": {
+          "model_id": "google/gemini-3.1-pro-preview",
+          "name": "Gemini Pro",
+          "capabilities": ["architecture", "reasoning", "research", "security"],
+          "cost_level": "very_high",
+          "priority": 4,
+          "tier": "premium"
+        }
+      }
+    },
+    "openrouter": {
+      "name": "OpenRouter",
+      "base_url": "https://openrouter.ai/api",
+      "models": {
+        "kimi-k2.6": {
+          "model_id": "openrouter/moonshotai/kimi-k2.6",
+          "name": "OpenRouter Kimi",
+          "capabilities": ["architecture", "coding", "debugging", "reasoning", "research"],
+          "cost_level": "high",
+          "priority": 3,
+          "tier": "premium"
+        },
+        "qwen-coder-free": {
+          "model_id": "openrouter/qwen/qwen-2.5-coder-32b-instruct:free",
+          "name": "Qwen Coder 32B Free",
+          "capabilities": ["coding", "debugging"],
+          "cost_level": "free",
+          "priority": 2,
+          "tier": "free"
+        },
+        "deepseek-r1-free": {
+          "model_id": "openrouter/deepseek/deepseek-r1:free",
+          "name": "DeepSeek R1 Free",
+          "capabilities": ["reasoning", "research", "debugging"],
+          "cost_level": "free",
+          "priority": 2,
+          "tier": "free"
+        },
+        "mistral-small-free": {
+          "model_id": "openrouter/mistralai/mistral-small-3.1-24b-instruct-2503:free",
+          "name": "Mistral Small Free",
+          "capabilities": ["documentation", "coding", "debugging"],
+          "cost_level": "free",
+          "priority": 2,
+          "tier": "free"
+        }
+      }
+    }
+  },
+  "routing_policy": {
+    "documentation": {
+      "primary": { "provider": "google", "model": "gemini-3.1-flash-lite" },
+      "fallback": [
+        { "provider": "openrouter", "model": "mistral-small-free" },
+        { "provider": "google", "model": "gemini-2.5-flash-lite" }
+      ]
+    },
+    "coding": {
+      "primary": { "provider": "openrouter", "model": "qwen-coder-free" },
+      "fallback": [
+        { "provider": "google", "model": "gemini-3.1-flash-lite" },
+        { "provider": "openrouter", "model": "kimi-k2.6" }
+      ]
+    },
+    "debugging": {
+      "primary": { "provider": "openrouter", "model": "qwen-coder-free" },
+      "fallback": [
+        { "provider": "openrouter", "model": "kimi-k2.6" },
+        { "provider": "google", "model": "gemini-3.1-flash-lite" }
+      ]
+    },
+    "architecture": {
+      "primary": { "provider": "openrouter", "model": "kimi-k2.6" },
+      "fallback": [
+        { "provider": "google", "model": "gemini-3.1-pro-preview" },
+        { "provider": "openrouter", "model": "deepseek-r1-free" }
+      ]
+    },
+    "reasoning": {
+      "primary": { "provider": "openrouter", "model": "deepseek-r1-free" },
+      "fallback": [
+        { "provider": "google", "model": "gemini-3.1-pro-preview" },
+        { "provider": "openrouter", "model": "kimi-k2.6" }
+      ]
+    },
+    "security": {
+      "primary": { "provider": "openrouter", "model": "kimi-k2.6" },
+      "fallback": [
+        { "provider": "google", "model": "gemini-3.1-pro-preview" },
+        { "provider": "openrouter", "model": "deepseek-r1-free" }
+      ]
+    },
+    "research": {
+      "primary": { "provider": "openrouter", "model": "deepseek-r1-free" },
+      "fallback": [
+        { "provider": "google", "model": "gemini-3.1-pro-preview" },
+        { "provider": "openrouter", "model": "kimi-k2.6" }
+      ]
+    }
+  },
+  "backward_compat": {
+    "simple": { "provider": "google", "model": "gemini-3.1-flash-lite" },
+    "medium": { "provider": "google", "model": "gemini-2.5-flash-lite" },
+    "large": { "provider": "openrouter", "model": "kimi-k2.6" },
+    "expert": { "provider": "google", "model": "gemini-3.1-pro-preview" }
+  }
+}
